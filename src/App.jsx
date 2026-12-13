@@ -34,6 +34,9 @@ export default function App() {
   const [typeFilter, setTypeFilter] = useState('all')
   const [termFilter, setTermFilter] = useState('all')
   const [sortBy, setSortBy] = useState('lowRate')
+
+  const [applied, setApplied] = useState({ loanType: 'new', rvValue: 120000, downPayment: 24000, creditTier: 'excellent', autoDraft: false })
+
   const [calcTerm, setCalcTerm] = useState(120)
   const [calcRate, setCalcRate] = useState(6.74)
   const [calcPrice, setCalcPrice] = useState(120000)
@@ -43,21 +46,28 @@ export default function App() {
 
   const ltvPct = rvValue > 0 ? ((rvValue - downPayment) / rvValue * 100).toFixed(2) : 0
   const downPct = rvValue > 0 ? Math.round(downPayment / rvValue * 100) : 0
-  const loanAmount = Math.max(0, rvValue - downPayment)
-  const creditAdj = CREDIT_TIERS.find(c => c.value === creditTier).adj
-  const draftDiscount = autoDraft ? 0.25 : 0
-  const creditLabel = CREDIT_TIERS.find(c => c.value === creditTier).label
+  const handleDownPct = (e) => {
+    const v = parseInt(e.target.value.replace(/[^0-9]/g, ''), 10)
+    const pct = isNaN(v) ? 0 : Math.min(v, 100)
+    setDownPayment(Math.round(rvValue * pct / 100))
+  }
+  const applyRates = () => setApplied({ loanType, rvValue, downPayment, creditTier, autoDraft })
+
+  const aLoanAmount = Math.max(0, applied.rvValue - applied.downPayment)
+  const aCreditAdj = CREDIT_TIERS.find(c => c.value === applied.creditTier).adj
+  const aDraftDiscount = applied.autoDraft ? 0.25 : 0
+  const aCreditLabel = CREDIT_TIERS.find(c => c.value === applied.creditTier).label
   const allTerms = [...new Set(BASE_RATES.map(r => r.termYears))].filter(t => t <= 7)
 
   const rateCards = useMemo(() => {
     let cards = []
     const makeCard = (r, type) => {
       const isUsed = type === 'used'
-      const rate = +((isUsed ? r.usedRate : r.newRate) + creditAdj - draftDiscount).toFixed(2)
-      const apr = +((isUsed ? r.usedApr : r.newApr) + creditAdj - draftDiscount).toFixed(2)
-      return { ...r, rate, apr, monthly: calcMonthly(loanAmount, apr, r.termMonths), type }
+      const rate = +((isUsed ? r.usedRate : r.newRate) + aCreditAdj - aDraftDiscount).toFixed(2)
+      const apr = +((isUsed ? r.usedApr : r.newApr) + aCreditAdj - aDraftDiscount).toFixed(2)
+      return { ...r, rate, apr, monthly: calcMonthly(aLoanAmount, apr, r.termMonths), type }
     }
-    if (loanType === 'refinance') {
+    if (applied.loanType === 'refinance') {
       BASE_RATES.forEach(r => cards.push(makeCard(r, 'used')))
     } else {
       const showNew = typeFilter === 'all' || typeFilter === 'new'
@@ -67,7 +77,7 @@ export default function App() {
     if (termFilter !== 'all') cards = cards.filter(c => c.termYears === Number(termFilter))
     const sorters = { lowRate: (a, b) => a.rate - b.rate, highRate: (a, b) => b.rate - a.rate, lowPayment: (a, b) => a.monthly - b.monthly, highPayment: (a, b) => b.monthly - a.monthly, shortTerm: (a, b) => a.termMonths - b.termMonths, longTerm: (a, b) => b.termMonths - a.termMonths }
     return [...cards].sort(sorters[sortBy])
-  }, [loanType, loanAmount, creditAdj, draftDiscount, typeFilter, termFilter, sortBy])
+  }, [applied, aLoanAmount, aCreditAdj, aDraftDiscount, typeFilter, termFilter, sortBy])
 
   const calcLoanAmt = Math.max(0, calcPrice - calcDown + calcTradeOwed - calcTradeIn)
   const calcMonthlyPmt = calcMonthly(calcLoanAmt, calcRate, calcTerm)
@@ -88,9 +98,9 @@ export default function App() {
       </div>
       <div className="input-row">
         <div className="field"><div className="field-label">RV Value</div><div className="field-input"><input type="text" value={'$ ' + rvValue.toLocaleString()} onChange={handleVal(setRvValue)} /><span className="suffix">{ltvPct}% LTV</span></div></div>
-        <div className="field"><div className="field-label">Down Payment</div><div className="field-input"><input type="text" value={'$ ' + downPayment.toLocaleString()} onChange={handleVal(setDownPayment)} /><div className="divider"></div><input className="pct-input" type="text" value={downPct + '%'} readOnly /></div></div>
+        <div className="field"><div className="field-label">Down Payment</div><div className="field-input"><input type="text" value={'$ ' + downPayment.toLocaleString()} onChange={handleVal(setDownPayment)} /><div className="divider"></div><input className="pct-input" type="text" value={downPct + '%'} onChange={handleDownPct} /></div></div>
         <div className="field"><div className="field-label">Credit Score</div><div className="field-input"><select value={creditTier} onChange={e => setCreditTier(e.target.value)}>{CREDIT_TIERS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}</select></div></div>
-        <button className="btn-see-rates">See Rates</button>
+        <button className="btn-see-rates" onClick={applyRates}>See Rates</button>
       </div>
       <div className="auto-draft-row">
         <label className="toggle-switch"><input type="checkbox" checked={autoDraft} onChange={e => setAutoDraft(e.target.checked)} /><span className="toggle-slider"></span></label>
@@ -101,7 +111,7 @@ export default function App() {
         <div className="term-filter"><span className="term-label">Loan term:</span><div className="term-pills"><button className={termFilter === 'all' ? 'active' : ''} onClick={() => setTermFilter('all')}>All</button>{allTerms.map(t => (<button key={t} className={termFilter === String(t) ? 'active' : ''} onClick={() => setTermFilter(String(t))}>{t} Year</button>))}</div></div>
         <div className="sort-by"><span className="sort-label">Sort By</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{SORT_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
       </div>
-      <div className="summary">You are viewing {typeFilter === 'all' ? 'new & used' : typeFilter} RV rates for a {fmt(rvValue)} RV &middot; {fmt(loanAmount)} loan amount &middot; {creditLabel} credit{autoDraft && ' · Auto Draft applied'}</div>
+      <div className="summary">You are viewing {typeFilter === 'all' ? 'new & used' : typeFilter} RV rates for a {fmt(applied.rvValue)} RV &middot; {fmt(aLoanAmount)} loan amount &middot; {aCreditLabel} credit{applied.autoDraft && ' · Auto Draft applied'}</div>
       <div className="rate-rows">
         {rateCards.map((card, i) => (
           <>
@@ -109,7 +119,7 @@ export default function App() {
               <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW RV' : 'USED RV'}</div>
               <div className="row-content">
                 <div className="col"><div className="main-value">{card.rate.toFixed(2)}% / {card.apr.toFixed(2)}%</div><div className="sub-label">Rate/APR</div></div>
-                <div className="col"><div className="main-value">{fmt(loanAmount)}</div><div className="sub-label">Loan amount</div></div>
+                <div className="col"><div className="main-value">{fmt(aLoanAmount)}</div><div className="sub-label">Loan amount</div></div>
                 <div className="col"><div className="main-value">{fmt(Math.round(card.monthly))}/mo</div><div className="sub-label">Est. payment</div></div>
                 <div className="col"><div className="main-value">{card.termYears} years</div><div className="sub-label">Term</div></div>
               </div>

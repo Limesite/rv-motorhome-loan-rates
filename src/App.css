@@ -59,8 +59,8 @@
 .rate-rows { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 .rate-row { display: flex; align-items: stretch; border: 1.5px solid #e8e8ee; border-radius: 12px; overflow: hidden; transition: box-shadow 0.15s; }
 .rate-row:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-.rate-row .btn-get-started { display: none; padding: 10px 24px; background: #3454d1; color: #fff; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: center; margin-right: 20px; }
-.rate-row:hover .btn-get-started { display: block; }
+.rate-row .btn-get-started { visibility: hidden; opacity: 0; padding: 10px 24px; background: #3454d1; color: #fff; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: center; margin-right: 20px; transition: opacity 0.15s; }
+.rate-row:hover .btn-get-started { visibility: visible; opacity: 1; }
 .rate-row .btn-get-started:hover { background: #2a45b0; }
 .rate-row .badge-col { writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: center; padding: 16px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; min-width: 44px; border-right: 3px solid; }
 .badge-col.new-badge { color: #3454d1; background: #f0f3ff; border-right-color: #3454d1; }

@@ -7,7 +7,7 @@
   background: #fff;
   border-radius: 16px;
   padding: 40px 48px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
 }
 .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
 .header h1 { font-size: 2rem; font-weight: 800; color: #1a1a2e; margin: 0; }
@@ -59,6 +59,9 @@
 .rate-rows { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
 .rate-row { display: flex; align-items: stretch; border: 1.5px solid #e8e8ee; border-radius: 12px; overflow: hidden; transition: box-shadow 0.15s; }
 .rate-row:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.rate-row .btn-get-started { display: none; padding: 10px 24px; background: #3454d1; color: #fff; border: none; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: center; margin-right: 20px; }
+.rate-row:hover .btn-get-started { display: block; }
+.rate-row .btn-get-started:hover { background: #2a45b0; }
 .rate-row .badge-col { writing-mode: vertical-rl; text-orientation: mixed; display: flex; align-items: center; justify-content: center; padding: 16px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; min-width: 44px; border-right: 3px solid; }
 .badge-col.new-badge { color: #3454d1; background: #f0f3ff; border-right-color: #3454d1; }
 .badge-col.used-badge { color: #b8860b; background: #fdf8e8; border-right-color: #daa520; }
@@ -73,7 +76,7 @@
 .cta-inline .cta-sub { font-size: 0.85rem; color: #888; }
 .cta-inline .btn-cta { padding: 12px 28px; background: #3454d1; color: #fff; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
 .cta-inline .btn-cta:hover { background: #2a45b0; }
-.calculator { margin-top: 40px; padding-top: 32px; border-top: 1px solid #eee; }
+.calculator { margin-top: 24px; background: #fff; border-radius: 16px; padding: 40px 48px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
 .calculator h2 { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; margin-bottom: 24px; }
 .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .calc-group label { display: block; font-size: 0.75rem; font-weight: 600; color: #888; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -88,7 +91,7 @@
 .calc-result .calc-sublabel { font-size: 0.82rem; color: #888; margin-bottom: 12px; }
 .calc-breakdown { display: flex; justify-content: center; gap: 32px; font-size: 0.82rem; color: #666; }
 .calc-breakdown strong { color: #1a1a2e; }
-.disclaimer { font-size: 0.75rem; color: #aaa; line-height: 1.7; margin-top: 32px; padding-top: 20px; border-top: 1px solid #eee; }
+.disclaimer { font-size: 0.75rem; color: #aaa; line-height: 1.7; margin-top: 24px; background: #fff; border-radius: 16px; padding: 24px 48px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
 @media (max-width: 768px) {
   .main-card { padding: 24px 16px; }
   .header { flex-direction: column; gap: 12px; }

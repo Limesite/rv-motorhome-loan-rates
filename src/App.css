@@ -52,7 +52,10 @@
 .filter-pills { display: inline-flex; border: 1.5px solid #d0d5dd; border-radius: 10px; overflow: hidden; }
 .filter-pills button { padding: 8px 20px; border: none; background: transparent; font-size: 0.85rem; font-weight: 500; color: #757575; cursor: pointer; border-right: 1px solid #e8e8e8; }
 .filter-pills button:last-child { border-right: none; }
-.filter-pills button.active { background: #3454d1; color: #fff; font-weight: 600; }
+.filter-pills button.active { font-weight: 600; }
+.filter-pills button.active-all { background: #3454d1; color: #fff; }
+.filter-pills button.active-new { background: #3454d1; color: #fff; }
+.filter-pills button.active-used { background: #b8860b; color: #fff; }
 .term-filter { display: flex; align-items: center; gap: 8px; }
 .term-filter .term-label { font-size: 0.85rem; font-weight: 500; color: #757575; }
 .term-pills { display: inline-flex; border: 1.5px solid #d0d5dd; border-radius: 10px; overflow: hidden; }
@@ -74,6 +77,8 @@
 .badge-col.used-badge { color: #b8860b; background: #fdf8e8; border-right-color: #daa520; }
 .badge-col.refi-badge { color: #2e7d32; background: #f0f8f0; border-right-color: #2e7d32; }
 .rate-row .row-content { display: grid; grid-template-columns: 2fr 1.2fr 1.5fr 1fr; align-items: center; flex: 1; padding: 20px 28px; gap: 16px; }
+.rate-row .col { border-right: 1px solid #e8e8ee; padding-right: 16px; }
+.rate-row .col:last-child { border-right: none; padding-right: 0; }
 .rate-row .col .main-value { font-size: 1.25rem; font-weight: 700; color: #1a1a2e; }
 .rate-row .col .sub-label { font-size: 0.78rem; color: #757575; margin-top: 2px; }
 .cta-inline { display: flex; align-items: center; justify-content: space-between; background: #f8f9fb; border: 1.5px solid #e8e8ee; border-radius: 12px; padding: 20px 28px; margin: 16px 0; }

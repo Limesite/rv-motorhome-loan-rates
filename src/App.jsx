@@ -127,13 +127,13 @@ export default function App() {
         <div><span className="toggle-label-text">Auto Draft Discount</span><span className="toggle-desc"> &mdash; Save 0.25% when you enroll in automatic payments</span></div>
       </div>
       <div className="filter-row">
-        {loanType !== 'refinance' && <div className="filter-pills">{['all', 'new', 'used'].map(f => (<button key={f} className={typeFilter === f ? 'active' : ''} onClick={() => setTypeFilter(f)}>{f.toUpperCase()}</button>))}</div>}
+        {loanType !== 'refinance' && <div className="filter-pills">{['all', 'new', 'used'].map(f => (<button key={f} className={typeFilter === f ? `active active-${f}` : ''} onClick={() => setTypeFilter(f)}>{f.toUpperCase()}</button>))}</div>}
         <div className="term-filter"><span className="term-label">Loan term:</span><div className="term-pills"><button className={termFilter === 'all' ? 'active' : ''} onClick={() => setTermFilter('all')}>All</button>{allTerms.map(t => (<button key={t} className={termFilter === String(t) ? 'active' : ''} onClick={() => setTermFilter(String(t))}>{t} Year</button>))}</div></div>
         <div className="sort-by"><span className="sort-label">Sort By</span><select value={sortBy} onChange={e => setSortBy(e.target.value)}>{SORT_OPTIONS.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></div>
       </div>
       <div className="summary">You are viewing {typeFilter === 'all' ? 'new & used' : typeFilter} RV rates for a {fmt(applied.rvValue)} RV &middot; {fmt(aLoanAmount)} loan amount &middot; {aCreditLabel} credit{applied.autoDraft && ' · Auto Draft applied'}</div>
       <div className="rate-rows">
-        {rateCards.map((card, i) => (
+        {rateCards.slice(0, 7).map((card, i) => (
           <>
             <div className="rate-row" key={card.type + '-' + card.termMonths}>
               <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW RV' : 'USED RV'}</div>

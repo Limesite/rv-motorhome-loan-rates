@@ -46,9 +46,9 @@ function calcMonthly(p, r, m) { if (r === 0 || m === 0) return 0; const mr = r /
 function fmt(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }) }
 
 const VEHICLE_CATEGORIES = [
-  { key: 'rv', label: 'RV', icon: '🚐' },
-  { key: 'motorhome', label: 'Motorhome', icon: '🏕️' },
-  { key: 'travel-trailer', label: 'Travel Trailer', icon: '🏠' },
+  { key: 'rv', label: 'RV', icon: '/icon-rv.png' },
+  { key: 'motorhome', label: 'Motorhome', icon: '/icon-motorhome.png' },
+  { key: 'travel-trailer', label: 'Travel Trailer', icon: '/icon-travel-trailer.png' },
 ]
 
 export default function App() {
@@ -120,7 +120,7 @@ export default function App() {
         <div className="reviews"><div className="reviews-label">REVIEWS</div><div className="reviews-score"><span className="number">4.8</span><span className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span className="count">(23,311 reviews)</span></div></div>
       </div>
       <div className="category-toggle">
-        {VEHICLE_CATEGORIES.map(c => (<button key={c.key} className={vehicleCategory === c.key ? 'active' : ''} onClick={() => setVehicleCategory(c.key)}><span className="cat-icon">{c.icon}</span> {c.label}</button>))}
+        {VEHICLE_CATEGORIES.map(c => (<button key={c.key} className={vehicleCategory === c.key ? 'active' : ''} onClick={() => setVehicleCategory(c.key)}><img className="cat-icon" src={c.icon} alt={c.label} /> {c.label}</button>))}
       </div>
       <div className="input-row">
         <div className="field"><div className="field-label">RV Value</div><div className="field-input"><input type="text" value={'$ ' + rvValue.toLocaleString()} onChange={handleVal(setRvValue)} /><span className="suffix">{ltvPct}% LTV</span></div></div>

@@ -25,7 +25,7 @@
 .category-toggle { border: 1.5px solid #e8e8ee; border-radius: 14px; padding: 6px; margin-bottom: 24px; gap: 0; }
 .category-toggle button { display: flex; align-items: center; gap: 8px; border-right: none; border-radius: 10px; padding: 12px 28px; font-size: 0.95rem; color: #757575; }
 .category-toggle button.active { background: #fff; border: 2px solid #3454d1; color: #3454d1; font-weight: 600; }
-.cat-icon { font-size: 1.1rem; }
+.cat-icon { width: 24px; height: 24px; object-fit: contain; }
 .input-row { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; }
 .field { flex: 1; min-width: 180px; position: relative; }
 .field-label { position: absolute; top: -9px; left: 12px; background: #fff; padding: 0 6px; font-size: 0.75rem; color: #757575; font-weight: 500; z-index: 1; }

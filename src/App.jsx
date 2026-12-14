@@ -119,13 +119,8 @@ export default function App() {
         <h1>RV, Motorhome &amp; Travel Trailer loan rates today</h1>
         <div className="reviews"><div className="reviews-label">REVIEWS</div><div className="reviews-score"><span className="number">4.8</span><span className="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span className="count">(23,311 reviews)</span></div></div>
       </div>
-      <div className="section-label">Vehicle Category</div>
-      <div className="pill-toggle category-toggle">
+      <div className="category-toggle">
         {VEHICLE_CATEGORIES.map(c => (<button key={c.key} className={vehicleCategory === c.key ? 'active' : ''} onClick={() => setVehicleCategory(c.key)}><span className="cat-icon">{c.icon}</span> {c.label}</button>))}
-      </div>
-      <div className="section-label">Vehicle Type</div>
-      <div className="pill-toggle">
-        {['new', 'used', 'refinance'].map(t => (<button key={t} className={loanType === t ? 'active' : ''} onClick={() => setLoanType(t)}>{t.charAt(0).toUpperCase() + t.slice(1)}</button>))}
       </div>
       <div className="input-row">
         <div className="field"><div className="field-label">RV Value</div><div className="field-input"><input type="text" value={'$ ' + rvValue.toLocaleString()} onChange={handleVal(setRvValue)} /><span className="suffix">{ltvPct}% LTV</span></div></div>

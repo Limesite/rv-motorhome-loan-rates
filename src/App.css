@@ -22,8 +22,9 @@
 .pill-toggle button { padding: 10px 24px; border: none; background: transparent; font-size: 0.9rem; font-weight: 500; color: #757575; cursor: pointer; transition: all 0.15s; border-right: 1px solid #e8e8e8; }
 .pill-toggle button:last-child { border-right: none; }
 .pill-toggle button.active { background: #3454d1; color: #fff; font-weight: 600; }
-.category-toggle { margin-bottom: 16px; }
-.category-toggle button { display: flex; align-items: center; gap: 6px; }
+.category-toggle { border: 1.5px solid #e8e8ee; border-radius: 14px; padding: 6px; margin-bottom: 24px; gap: 0; }
+.category-toggle button { display: flex; align-items: center; gap: 8px; border-right: none; border-radius: 10px; padding: 12px 28px; font-size: 0.95rem; color: #757575; }
+.category-toggle button.active { background: #fff; border: 2px solid #3454d1; color: #3454d1; font-weight: 600; }
 .cat-icon { font-size: 1.1rem; }
 .input-row { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 28px; flex-wrap: wrap; }
 .field { flex: 1; min-width: 180px; position: relative; }

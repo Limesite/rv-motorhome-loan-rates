@@ -27,9 +27,10 @@
 .field-label { position: absolute; top: -9px; left: 12px; background: #fff; padding: 0 6px; font-size: 0.75rem; color: #757575; font-weight: 500; z-index: 1; }
 .field-input { display: flex; align-items: center; border: 1.5px solid #d0d5dd; border-radius: 10px; overflow: hidden; }
 .field-input input, .field-input select { border: none; outline: none; padding: 14px; font-size: 0.95rem; color: #1a1a2e; background: transparent; flex: 1; min-width: 0; font-family: inherit; }
+.field-input select { padding-right: 12px; }
 .field-input .suffix { padding: 14px 14px 14px 0; font-size: 0.82rem; color: #757575; white-space: nowrap; }
 .field-input .divider { width: 1px; height: 28px; background: #d0d5dd; }
-.field-input .pct-input { width: 60px; text-align: center; border: none; outline: none; font-size: 0.95rem; padding: 14px 8px; color: #1a1a2e; font-family: inherit; }
+.field-input .pct-input { width: 60px; text-align: right; border: none; outline: none; font-size: 0.95rem; padding: 14px 16px 14px 8px; color: #1a1a2e; font-family: inherit; }
 .credit-field { position: relative; }
 .credit-hint { font-size: 0.72rem; color: #757575; margin-top: 4px; }
 .credit-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1.5px solid #d0d5dd; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,0.12); z-index: 10; margin-top: 4px; padding: 12px 0; }

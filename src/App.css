@@ -46,7 +46,7 @@
 .btn-see-rates { padding: 14px 32px; background: #3454d1; color: #fff; border: none; border-radius: 10px; font-size: 0.95rem; font-weight: 600; cursor: pointer; white-space: nowrap; height: 50px; }
 .btn-see-rates:hover { background: #2a45b0; }
 .auto-draft-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 12px 16px; background: #f8f9fb; border-radius: 10px; }
-.auto-draft-row .toggle-label-text { font-size: 0.88rem; font-weight: 600; color: #333; }
+.auto-draft-row .toggle-label-text { font-size: 0.88rem; font-weight: 600; color: #757575; }
 .auto-draft-row .toggle-desc { font-size: 0.78rem; color: #757575; font-weight: 400; }
 .toggle-switch { position: relative; width: 44px; height: 24px; cursor: pointer; display: inline-block; flex-shrink: 0; }
 .toggle-switch input { display: none; }

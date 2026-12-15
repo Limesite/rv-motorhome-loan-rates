@@ -46,9 +46,9 @@ function calcMonthly(p, r, m) { if (r === 0 || m === 0) return 0; const mr = r /
 function fmt(n) { return n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }) }
 
 const VEHICLE_CATEGORIES = [
-  { key: 'rv', label: 'RV', icon: '/icon-rv.png' },
-  { key: 'motorhome', label: 'Motorhome', icon: '/icon-motorhome.png' },
-  { key: 'travel-trailer', label: 'Travel Trailer', icon: '/icon-travel-trailer.png' },
+  { key: 'rv', label: 'RV', abbr: 'RV', icon: '/icon-rv.png' },
+  { key: 'motorhome', label: 'Motorhome', abbr: 'MH', icon: '/icon-motorhome.png' },
+  { key: 'travel-trailer', label: 'Travel Trailer', abbr: 'TT', icon: '/icon-travel-trailer.png' },
 ]
 
 export default function App() {
@@ -142,7 +142,7 @@ export default function App() {
         {rateCards.slice(0, 7).map((card, i) => (
           <>
             <div className="rate-row" key={card.type + '-' + card.termMonths}>
-              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW' : 'USED'}{' '}{VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toUpperCase()}</div>
+              <div className={`badge-col ${card.type === 'new' ? 'new-badge' : 'used-badge'}`}>{card.type === 'new' ? 'NEW' : 'USED'}{' '}{VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.abbr}</div>
               <div className="row-content">
                 <div className="col"><div className="main-value">{card.rate.toFixed(2)}% / {card.apr.toFixed(2)}%</div><div className="sub-label">Rate/APR</div></div>
                 <div className="col"><div className="main-value">{fmt(aLoanAmount)}</div><div className="sub-label">Loan amount</div></div>

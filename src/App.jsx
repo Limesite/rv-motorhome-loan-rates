@@ -151,7 +151,7 @@ export default function App() {
               </div>
               <button className="btn-get-started">Get Started</button>
             </div>
-            {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon">&#128666;</div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label} Loan Quote</button></div>}
+            {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon"><img src={VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.icon} alt="" style={{width:'24px',height:'24px',objectFit:'contain'}} /></div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label} Loan Quote</button></div>}
           </>
         ))}
       </div>

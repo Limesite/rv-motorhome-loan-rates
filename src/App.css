@@ -108,6 +108,32 @@
 .calc-breakdown { display: flex; justify-content: center; gap: 32px; font-size: 0.82rem; color: #757575; }
 .calc-breakdown strong { color: #1a1a2e; }
 .disclaimer { font-size: 0.75rem; color: #757575; line-height: 1.7; margin-top: 24px; background: #fff; border-radius: 16px; padding: 24px 48px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 100; }
+.modal { background: #fff; border-radius: 16px; padding: 36px 32px; max-width: 480px; width: 90%; position: relative; max-height: 90vh; overflow-y: auto; }
+.modal-close { position: absolute; top: 16px; right: 16px; border: none; background: #f0f0f0; border-radius: 50%; width: 32px; height: 32px; font-size: 1.2rem; cursor: pointer; color: #1a1a2e; display: flex; align-items: center; justify-content: center; }
+.modal-title { font-size: 1.5rem; font-weight: 800; color: #1a1a2e; margin: 0 0 4px; }
+.modal-subtitle { font-size: 0.95rem; color: #757575; margin: 0 0 20px; }
+.modal-rate-card { background: #f8f9fb; border: 1.5px solid #e8e8ee; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+.modal-rate-label { font-size: 0.72rem; font-weight: 700; color: #757575; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.modal-rate-value { font-size: 1.4rem; font-weight: 800; color: #1a1a2e; }
+.modal-rate-sublabel { font-size: 0.78rem; color: #757575; margin-bottom: 8px; }
+.modal-rate-details { font-size: 0.88rem; color: #757575; }
+.modal-section-label { font-size: 0.95rem; font-weight: 700; color: #1a1a2e; margin-bottom: 12px; }
+.modal-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.modal-fields select, .modal-fields-full select { width: 100%; padding: 14px; border: 1.5px solid #d0d5dd; border-radius: 10px; font-size: 0.9rem; color: #757575; background: #fff; appearance: auto; cursor: pointer; font-family: inherit; box-sizing: border-box; }
+.modal-fields-full { margin-bottom: 16px; }
+.modal-fields-full select { width: 100%; }
+.modal-email-row { display: flex; align-items: center; border: 1.5px solid #d0d5dd; border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
+.modal-email-row input { flex: 1; border: none; outline: none; padding: 14px; font-size: 0.9rem; font-family: inherit; color: #1a1a2e; }
+.modal-email-divider { width: 1px; height: 28px; background: #d0d5dd; }
+.modal-continue { border: none; background: transparent; padding: 14px 20px; font-size: 0.9rem; font-weight: 700; color: #1a1a2e; cursor: pointer; white-space: nowrap; }
+.modal-or { text-align: center; position: relative; margin-bottom: 16px; }
+.modal-or::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: #e8e8ee; }
+.modal-or span { background: #fff; padding: 0 16px; position: relative; font-size: 0.85rem; color: #757575; }
+.modal-google { width: 100%; padding: 14px; border: 1.5px solid #d0d5dd; border-radius: 10px; background: #fff; font-size: 0.9rem; font-weight: 600; color: #1a1a2e; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; margin-bottom: 16px; }
+.modal-google:hover { background: #f8f9fb; }
+.modal-disclaimer { font-size: 0.75rem; color: #757575; line-height: 1.6; margin: 0; }
+.modal-disclaimer a { color: #3454d1; text-decoration: none; }
 @media (max-width: 768px) {
   .main-card { padding: 24px 16px; }
   .header { flex-direction: column; gap: 12px; }

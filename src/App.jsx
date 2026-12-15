@@ -70,6 +70,7 @@ export default function App() {
   const [calcDown, setCalcDown] = useState(24000)
   const [calcTradeIn, setCalcTradeIn] = useState(0)
   const [calcTradeOwed, setCalcTradeOwed] = useState(0)
+  const [modalCard, setModalCard] = useState(null)
 
   const ltvPct = rvValue > 0 ? ((rvValue - downPayment) / rvValue * 100).toFixed(2) : 0
   const downPct = rvValue > 0 ? Math.round(downPayment / rvValue * 100) : 0
@@ -149,7 +150,7 @@ export default function App() {
                 <div className="col"><div className="main-value">{fmt(Math.round(card.monthly))}/mo</div><div className="sub-label">Est. payment</div></div>
                 <div className="col"><div className="main-value">{card.termYears} years</div><div className="sub-label">Term</div></div>
               </div>
-              <button className="btn-get-started">Get Started</button>
+              <button className="btn-get-started" onClick={() => setModalCard(card)}>Get Started</button>
             </div>
             {i === CTA_INDEX && <div className="cta-inline" key="cta"><div className="cta-left"><div className="cta-icon"><img src={VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.icon} alt="" style={{width:'24px',height:'24px',objectFit:'contain'}} /></div><div><div className="cta-title">Ready to start your application?</div><div className="cta-sub">Our team will walk you through your options.</div></div></div><button className="btn-cta">Get a {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label} Loan Quote</button></div>}
           </>
@@ -169,6 +170,40 @@ export default function App() {
         </div>
       </div>
       <div className="disclaimer">Rates shown are for qualified borrowers. Actual rate will vary based on creditworthiness, loan-to-value ratio, RV age, and other factors. All loans subject to credit approval. Rates subject to change without notice. Auto draft discount of 0.25% requires enrollment in automatic payments.</div>
+      {modalCard && (
+        <div className="modal-overlay" onClick={() => setModalCard(null)}>
+          <div className="modal" onClick={e => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setModalCard(null)}>&times;</button>
+            <h2 className="modal-title">You selected a great rate.</h2>
+            <p className="modal-subtitle">Now let's get your {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toLowerCase()} loan ball rolling.</p>
+            <div className="modal-rate-card">
+              <div className="modal-rate-label">SELECTED RATE</div>
+              <div className="modal-rate-value">{modalCard.rate.toFixed(2)}% / {modalCard.apr.toFixed(2)}%</div>
+              <div className="modal-rate-sublabel">Rate / APR</div>
+              <div className="modal-rate-details">{modalCard.termYears} years &middot; {fmt(aLoanAmount)} &middot; Est. {fmt(Math.round(modalCard.monthly))}/mo</div>
+            </div>
+            <div className="modal-section-label">Which {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toLowerCase()} are you financing?</div>
+            <div className="modal-fields">
+              <select defaultValue=""><option value="" disabled>Year (e.g., 2023)</option></select>
+              <select defaultValue=""><option value="" disabled>Make (e.g., Winnebago)</option></select>
+            </div>
+            <div className="modal-fields-full">
+              <select defaultValue=""><option value="" disabled>Model (e.g., Vista)</option></select>
+            </div>
+            <div className="modal-email-row">
+              <input type="email" placeholder="Enter your email" />
+              <div className="modal-email-divider"></div>
+              <button className="modal-continue">Continue</button>
+            </div>
+            <div className="modal-or"><span>or</span></div>
+            <button className="modal-google">
+              <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              Continue with Google
+            </button>
+            <p className="modal-disclaimer">By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. Checking your rate won't affect your credit score.</p>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

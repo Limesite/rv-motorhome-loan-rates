@@ -182,14 +182,6 @@ export default function App() {
               <div className="modal-rate-sublabel">Rate / APR</div>
               <div className="modal-rate-details">{modalCard.termYears} years &middot; {fmt(aLoanAmount)} &middot; Est. {fmt(Math.round(modalCard.monthly))}/mo</div>
             </div>
-            <div className="modal-section-label">Which {VEHICLE_CATEGORIES.find(c => c.key === vehicleCategory)?.label.toLowerCase()} are you financing?</div>
-            <div className="modal-fields">
-              <select defaultValue=""><option value="" disabled>Year (e.g., 2023)</option></select>
-              <select defaultValue=""><option value="" disabled>Make (e.g., Winnebago)</option></select>
-            </div>
-            <div className="modal-fields-full">
-              <select defaultValue=""><option value="" disabled>Model (e.g., Vista)</option></select>
-            </div>
             <div className="modal-email-row">
               <input type="email" placeholder="Enter your email" />
               <div className="modal-email-divider"></div>
